@@ -70,6 +70,21 @@ const AuthPage = () => {
                         {!isLogin && <input key="name" label="Fullname" value={form.name} placeholder="Enter your name"
                             onChange={(v) => update("name", v)} />}
 
+                        <input key="email" label="Email" type='email' value={form.email} placeholder="Enter your Email"
+                            onChange={(v) => update("email", v)} />
+
+                        {/*Password */}
+                        <div>
+                            <label className="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5"> Password</label>
+                            <div className='relative'>
+                                <input type={showPassword ? "text" : "password"} value={form.password} onChange={(e) => update("password", e.target.value)}
+                                    placeholder="Enter your password" required className="auth-input pr-11" />
+
+                                <button type="button" onClick={() => setShowPassword((v) => !v)} className="absolute right-3.5 top-3.5 text-slate-400 hover:text-slate-600 transition cursor-pointer" >
+
+                                </button>
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div>
